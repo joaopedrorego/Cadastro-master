@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./public/style.css">
+    <title>Controle de cobranças</title>
+</head>
+<body>
+    
+    <header>
+        <div class="app__logo">
+            <h1>Cobranças</h1>
+        </div>
+        <div class="app__saldos">
+            <div class="saldo-item saldo-disponivel">
+                <div class="saldo-icon">
+                    <i data-feather="dollar-sign"></i>
+                </div>
+                <div class="saldo-info">
+                    <p class="saldo-label">Saldo Disponível</p>
+                    <span class="saldo-valor" id="saldo-disponivel">R$ 0,00</span>
+                </div>
+            </div>
+            
+            <div class="saldo-divider"></div>
+            
+            <div class="saldo-item saldo-pendente">
+                <div class="saldo-icon">
+                    <i data-feather="clock"></i>
+                </div>
+                <div class="saldo-info">
+                    <p class="saldo-label">Saldo Pendente</p>
+                    <span class="saldo-valor" id="saldo-pendente">R$ 0,00</span>
+                </div>
+            </div>
+            
+            <div class="saldo-divider"></div>
+            
+            <div class="saldo-item saldo-total">
+                <div class="saldo-icon">
+                    <i data-feather="trending-up"></i>
+                </div>
+                <div class="saldo-info">
+                    <p class="saldo-label">Total Geral</p>
+                    <span class="saldo-valor" id="saldo-total">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app">
+
+        <div class="col">
+            <aside class="app__navegacao">
+                <nav>
+                    <ul>
+                        <li>
+                            <button class="nav-btn active" data-page="dashboard">
+                                <i data-feather="home"></i> 
+                                <span>Página inicial</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-page="extrato">
+                                <i data-feather="trello"></i> 
+                                <span>Extrato</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn menuCobrancas" data-page="cobrancas">
+                                <i data-feather="tag"></i> 
+                                <span>Cobranças</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn menuClientes" data-page="clientes">
+                                <i data-feather="users"></i> 
+                                <span>Clientes</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+        </div>
+
+        <div class="col">
+            
+            <!-- Página Inicial - Dashboard -->
+            <section class="app__dashboard" id="dashboard">
+                <div class="dashboard-header">
+                    <h2>📊 Dashboard Financeiro</h2>
+                    <p class="dashboard-subtitle">Visão geral dos seus ganhos e perdas</p>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="trending-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Receita Total</h3>
+                            <span class="stat-value" id="receita-total">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Recebido</h3>
+                            <span class="stat-value" id="recebido">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pendente</h3>
+                            <span class="stat-value" id="pendente">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Clientes</h3>
+                            <span class="stat-value" id="total-clientes">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <h3>📈 Evolução Mensal</h3>
+                        <div class="chart-placeholder" id="chart-evolucao">
+                            <p>Gráfico de evolução será carregado aqui</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>🍰 Distribuição por Status</h3>
+                        <div class="chart-placeholder" id="chart-distribuicao">
+                            <p>Gráfico de distribuição será carregado aqui</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Página de Cobranças -->
+            <section class="app__cobrancas-page" id="cobrancas-page" style="display: none;">
+                <section class="app__busca">
+                    <form action="#">
+                        <input type="text" placeholder="Pesquise cobranças pelo nome do cliente">
+                        <button>Buscar</button>
+                    </form>
+                </section>
+
+                <section class="app__listaCobrancas">
+                
+                    <header class="app__cabecalho">
+                        <div class="app__status header">
+                            <p>Status</p>
+                        </div>
+                        <div class="app__cliente header">
+                            <p>Cliente</p>
+                        </div>
+                        <div class="app__descricao header">
+                            <p>Descrição</p>
+                        </div>
+                        <div class="app__valor header">
+                            <p>Valor</p>
+                        </div>
+                        <div class="app__dataEmissao header">
+                        <p>Data de emissão</p>
+                        </div>
+                    </header>
+
+                    <ul class="app__cobrancas">
+                        
+                    </ul>
+
+                </section>
+            </section>
+
+            <!-- Página de Extrato -->
+            <section class="app__extrato" id="extrato-page" style="display: none;">
+                <div class="extrato-header">
+                    <h2>📋 Extrato Financeiro</h2>
+                    <p>Registro completo de todas as entradas e saídas</p>
+                </div>
+                
+                <div class="extrato-filters">
+                    <div class="filter-group">
+                        <label for="filter-status">Status:</label>
+                        <select id="filter-status">
+                            <option value="">Todos</option>
+                            <option value="paga">Pagas</option>
+                            <option value="pendente">Pendentes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filter-periodo">Período:</label>
+                        <select id="filter-periodo">
+                            <option value="todos">Todos</option>
+                            <option value="mes">Último Mês</option>
+                            <option value="trimestre">Último Trimestre</option>
+                            <option value="ano">Último Ano</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-filter" onclick="Quadro.aplicarFiltrosExtrato()">
+                        <i data-feather="filter"></i>
+                        Filtrar
+                    </button>
+                </div>
+                
+                <div class="extrato-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Total de Registros:</span>
+                        <span class="summary-value" id="total-registros">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Valor Total:</span>
+                        <span class="summary-value" id="valor-total-extrato">R$ 0,00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Recebido:</span>
+                        <span class="summary-value" id="valor-recebido-extrato">R$ 0,00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Pendente:</span>
+                        <span class="summary-value" id="valor-pendente-extrato">R$ 0,00</span>
+                    </div>
+                </div>
+                
+                <div class="extrato-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Cliente</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="extrato-tbody">
+                            <!-- Dados do extrato serão inseridos aqui -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <div class="app__popUp__cliente app__popUp">
+        <span>X</span>
+        <h2>Cadastrar Cliente</h2>
+
+        <form action="#" name="cliente" id="formCliente">
+            <label for="nome">Nome Completo</label>
+            <input type="text" name="nome" id="nome" placeholder="Nome Completo" required>
+            <div class="error-message" id="nome-error"></div>
+            
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+            <div class="error-message" id="cpf-error"></div>
+            
+            <label for="telefone">Telefone</label>
+            <input type="tel" name="telefone" id="telefone" placeholder="(00) 00000-0000" maxlength="15" required>
+            <div class="error-message" id="telefone-error"></div>
+            
+            <button type="submit">Cadastrar cliente</button>
+        </form>
+
+    </div>
+
+    <div class="app__popUp__cobranca app__popUp">
+        <span>X</span>
+        <h2>Cadastrar cobrança</h2>
+        
+        <form action="#" name="cobranca">
+            
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" placeholder="Descrição da cobrança"></textarea>
+           
+            <label for="valor">Valor</label>
+            <input type="number" id="valor" name="valor" placeholder="26,00">
+            <hr>
+            <h2>Escolher cliente</h2>
+
+            <select name="cliente" id="cliente"> </select>
+            <button>Emitir cobrança</button>
+        </form>
+
+    </div>
+
+    <!-- Modal de Confirmação de Pagamento -->
+    <div class="app__popUp__pagamento app__popUp" id="modalPagamento">
+        <span>X</span>
+        <h2>Confirmar Pagamento</h2>
+        
+        <div class="pagamento-info">
+            <div class="info-item">
+                <label>Cliente:</label>
+                <span id="pagamento-cliente"></span>
+            </div>
+            <div class="info-item">
+                <label>Descrição:</label>
+                <span id="pagamento-descricao"></span>
+            </div>
+            <div class="info-item">
+                <label>Valor:</label>
+                <span id="pagamento-valor"></span>
+            </div>
+        </div>
+        
+        <form action="#" name="pagamento" id="formPagamento">
+            <label for="dataPagamento">Data do Pagamento</label>
+            <input type="date" id="dataPagamento" name="dataPagamento" required>
+            
+            <label for="formaPagamento">Forma de Pagamento</label>
+            <select id="formaPagamento" name="formaPagamento" required>
+                <option value="">Selecione...</option>
+                <option value="dinheiro">Dinheiro</option>
+                <option value="pix">PIX</option>
+                <option value="cartao_credito">Cartão de Crédito</option>
+                <option value="cartao_debito">Cartão de Débito</option>
+                <option value="transferencia">Transferência</option>
+                <option value="boleto">Boleto</option>
+                <option value="outros">Outros</option>
+            </select>
+            
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" placeholder="Observações sobre o pagamento (opcional)"></textarea>
+            
+            <div class="form-actions">
+                <button type="button" class="btn-cancelar" onclick="fecharModalPagamento()">Cancelar</button>
+                <button type="submit" class="btn-confirmar">Confirmar Pagamento</button>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+    <script type="module" src="./src/controllers/interface.js"></script>
+    <script type="module">
+        import { validarEFormatarCPF, validarEFormatarTelefone } from './src/utils/validacoes.js'
+        
+        // Tornar funções de validação globalmente acessíveis
+        window.validarEFormatarCPF = validarEFormatarCPF
+        window.validarEFormatarTelefone = validarEFormatarTelefone
+        
+        feather.replace()
+        
+        // Tornar Quadro globalmente acessível
+        import('./src/models/Quadro.js').then(module => {
+            window.Quadro = module.Quadro
+        })
+    </script>
+</body>
+</html>

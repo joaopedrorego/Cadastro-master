@@ -1,0 +1,894 @@
+/*
+Theme Name: App
+Theme URI: http://www.hudsoncarolino.com.br
+Author: Hudson Carolino
+Author URI: https://hudsoncarolino.com.br;
+Description: DescriÃ§Ã£o do thema.
+Version: 1.0
+
+--------------------------------------------
+ESTRUTURAÃ‡ÃƒO BASE
+--------------------------------------------
+**** DECLARAÃ‡ÃƒO DE VARIÃVEIS
+**** ESTILOS GERAIS
+**** BODY
+**** HEADER
+**** FOOTER
+**** PÃGINA INICIAL
+**** EXTRAS
+**** @MEDIA
+
+font-family: 'Open Sans', sans-serif;
+font-family: 'Righteous', cursive;
+*/
+
+/* DECLARAÃ‡ÃƒO DE VARIÃVEIS */
+:root{
+    --font-openSans: 'Open Sans';
+    --font-righteous: 'Righteous';
+    --color-azul-primario: #2832dc;
+    --color-azul-secundario: #252aff;
+    --color-verde: #378700;
+
+}
+  
+/* ESTILOS GERAIS */
+html, body, figure, header,img, div, section, article, input, button, textarea, p, h1, h2, h3, h4, h5, h6, ul, li, a,form {
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    font-family: var(--font-openSans);
+    color: #747474;
+
+}
+body{
+    height: 100vh;
+    background-color: #eaeff6;
+}
+body.scrollStop{
+    overflow: hidden;
+}
+body.scrollStop::before{
+    content: "";
+    display: block;
+    position: fixed;
+    background-color: rgb(0 0 0 / 69%);
+    width: 100%;
+    height: 100vh;
+    z-index: 2;
+    top:0;
+}
+.container-full {
+    width: 100%;
+    padding: 0 30px;
+    max-width: 1496px;
+    margin: 0 auto;
+}
+.container{
+    width: 100%;
+    padding: 0 30px;
+    max-width: 1350px;
+    margin: 0 auto;
+}
+.col ~ .col{
+    width: calc(100% - 345px);
+    padding: 40px;
+    
+}
+form{
+    width: 100%;
+}
+/* HEADER */
+header{
+    background-color: #fff;
+    box-shadow: 0 2px 5px 0 #d5dee8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+header .app__logo{}
+header .app__logo h1{
+    font-family: var(--font-righteous);
+    background-color: var(--color-azul-primario);
+    color: #fff;
+    max-width: 18%;
+    min-width: 345px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    font-size: 30px;
+    text-transform: uppercase;
+}
+header .app__saldos{
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-right: 2rem;
+}
+
+.saldo-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 0.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.saldo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 0.375rem;
+    color: #333;
+}
+
+.saldo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.saldo-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+.saldo-valor {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.saldo-divider {
+    width: 1px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Cores específicas para cada tipo de saldo */
+.saldo-disponivel .saldo-icon {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #059669;
+}
+
+.saldo-pendente .saldo-icon {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #d97706;
+}
+
+.saldo-total .saldo-icon {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: #2563eb;
+}
+
+/* Estilos antigos para compatibilidade */
+header .app__saldo{
+    width: 20%;
+    text-align: left;
+    font-size: 15px;
+}
+header .app__saldo p{
+    display: flex;
+    align-items: center;
+}
+.app__saldo svg{
+    width: 13px;
+}
+ 
+ /* PÁGINA INICIAL */
+.app{
+    display: flex;
+    flex-wrap: wrap;
+}
+.app__navegacao{
+    max-width: 18%;
+    min-width: 345px;
+    background-color: #fff;
+    height: 100vh;
+    box-shadow: 0 2px 5px 0 #d5dee8;
+}
+.app__navegacao nav{}
+.app__navegacao ul{
+    padding: 50px 30px;
+}
+.app__navegacao ul li{
+    margin-bottom: 33px;
+    
+    
+}
+.app__navegacao li button{
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    width: 100%;
+    background-color: transparent;
+    cursor: pointer;
+}
+.app__navegacao li i{}
+.app__navegacao li span{
+    margin-left: 15px;
+    color: #747474;
+    font-weight: bold;
+    font-size: 14px;
+
+}
+.app__navegacao li:hover span{
+    color: var(--color-azul-primario);
+}
+.app__navegacao li svg{
+    color: #747474;
+}
+.app__navegacao li:hover svg{
+    color: var(--color-azul-primario);
+}
+
+.app__busca{
+    width: 100%;
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px 0 #d5dee8;
+}
+.app__busca form{
+    display: flex;
+    align-items: center;
+}
+.app__busca input{
+    border: solid 1px #ccc;
+    padding: 10px;
+    width: 500px;
+    height: 40px;
+}
+.app__busca button{
+    height: 40px;
+    width: 100px;
+    margin-left: 5px;
+    border-radius: 5px;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    background-color: var(--color-azul-primario);
+    cursor: pointer;
+}
+
+.app__listaCobrancas{
+    width: 100%;
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px 0 #d5dee8;
+}
+.app__cabecalho{
+    justify-content: flex-start;
+    padding:10px 30px;
+    box-shadow:none;
+    border-bottom:solid 1px #ccc; 
+}
+.app__cabecalho div.header{
+    width: 10%;
+}
+.app__cabecalho div.app__status{}
+.app__cabecalho div.app__cliente{}
+.app__cabecalho div.app__descricao{
+    width: 69%;
+}
+.app__cabecalho div.app__valor{}
+.app__cabecalho div.app__dataEmissao{}
+.app__cabecalho p{}
+
+
+.app__cobrancas{}
+.app__cobrancas li{
+    display: flex;
+    justify-content: flex-start;
+    padding:10px 30px;
+  
+    border-bottom:solid 1px #ccc; 
+}
+.app__cobrancas div{
+    width: 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #747474;
+
+}
+.app__cobrancas div:nth-child(3){
+    width: 69%;
+}
+.app__cobrancas p{
+    font-size: 13px;
+}
+.app__cobrancas h2{
+    font-size: 13px;
+}
+.app__cobrancas svg{
+    width: 15px;
+    color:rgb(255, 140, 0);
+}
+.app__cobrancas li.paga svg{
+    width: 15px;
+    color:var(--color-verde);
+}
+
+/* Estilos para ações das cobranças */
+.cobranca-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-confirmar-pagamento,
+.btn-detalhes {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-confirmar-pagamento {
+    background-color: var(--color-verde);
+    color: white;
+}
+
+.btn-confirmar-pagamento:hover {
+    background-color: #2d5a2d;
+}
+
+.btn-detalhes {
+    background-color: var(--color-azul-primario);
+    color: white;
+}
+
+.btn-detalhes:hover {
+    background-color: #1a1a8c;
+}
+.app__popUp{
+    position: fixed;
+    transform: translateX(-50%);
+    top: 20%;
+    left: 50%;
+    z-index: 9;
+    background-color: #fff;
+    width: 100%;
+    max-width: 640px;
+    height: 450px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    display: none;
+}
+.app__popUp{}
+.app__popUp.app__popUp__cliente.show{
+    display: block;
+}
+.app__popUp.app__popUp__cobranca.show{
+    display: block;
+}
+
+.app__popUp.app__popUp__pagamento.show{
+    display: block;
+}
+
+/* Estilos para modal de pagamento */
+.pagamento-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.info-item label {
+    font-weight: bold;
+    color: #333;
+}
+
+.info-item span {
+    color: #666;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-cancelar {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.btn-confirmar {
+    background-color: var(--color-verde);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.btn-cancelar:hover {
+    background-color: #5a6268;
+}
+
+.btn-confirmar:hover {
+    background-color: #2d5a2d;
+}
+.app__popUp span{
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    border: solid 2px;
+    border-radius: 100%;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.app__popUp label{
+    font-weight: bold;
+    margin: 5px 0;
+    display: block;
+}
+.app__popUp input{
+    display: block;
+    width: 100%;
+    border: solid 1px #ccc;
+    padding: 10px;
+    border-radius: 5px;
+}
+select{
+    display: block;
+    width: 100%;
+    border: solid 1px #ccc;
+    padding: 10px;
+    border-radius: 5px;
+}
+.app__popUp textarea{
+    display: block;
+    width: 100%;
+    border: solid 1px #ccc;
+    padding: 10px;
+    border-radius: 5px;
+}
+.app__popUp h2{
+    text-align: center;
+}
+
+.app__popUp .app__listaClientes{
+    height: 110px;
+    overflow-y: scroll;
+}
+.app__popUp .app__cliente{
+    display: flex;
+    align-items: center;
+}
+.app__popUp .app__cliente input[type="checkbox"]{
+    width: 20px;
+    margin-right: 5px;
+}
+.app__popUp button{
+    background-color:var(--color-verde);
+    height: 40px;
+    border-radius: 5px;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 10px;
+    margin-top:10px
+}
+
+/* Estilos para validação */
+.error-message {
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 2px;
+    min-height: 1rem;
+}
+
+.app__popUp input.error {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.app__popUp input.success {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+/* Dashboard Styles */
+.app__dashboard {
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px 0 #d5dee8;
+}
+
+.dashboard-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.dashboard-header h2 {
+    font-size: 2rem;
+    color: var(--color-azul-primario);
+    margin-bottom: 10px;
+    font-family: var(--font-righteous);
+}
+
+.dashboard-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card:nth-child(2) {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-card:nth-child(3) {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-card:nth-child(4) {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.stat-content h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.dashboard-charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.chart-container h3 {
+    color: var(--color-azul-primario);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.chart-placeholder {
+    height: 300px;
+    background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
+                linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-style: italic;
+}
+
+/* Extrato Styles */
+.app__extrato {
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px 0 #d5dee8;
+}
+
+.extrato-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.extrato-header h2 {
+    font-size: 2rem;
+    color: var(--color-azul-primario);
+    margin-bottom: 10px;
+    font-family: var(--font-righteous);
+}
+
+.extrato-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.extrato-filters {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-group label {
+    font-weight: bold;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.filter-group select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    min-width: 150px;
+}
+
+.btn-filter {
+    background: var(--color-azul-primario);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn-filter:hover {
+    background: var(--color-azul-secundario);
+}
+
+.extrato-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.summary-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-azul-primario);
+}
+
+.extrato-table {
+    overflow-x: auto;
+}
+
+.extrato-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.extrato-table th {
+    background: var(--color-azul-primario);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.extrato-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.extrato-table tr:hover {
+    background: #f8f9fa;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-badge.paga {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.pendente {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.tipo-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #e2e3e5;
+    color: #495057;
+}
+
+/* Navegação Styles */
+.nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    width: 100%;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.nav-btn:hover {
+    background-color: rgba(40, 50, 220, 0.1);
+}
+
+.nav-btn.active {
+    background-color: var(--color-azul-primario);
+    color: white;
+}
+
+.nav-btn.active span {
+    color: white;
+}
+
+.nav-btn.active svg {
+    color: white;
+}
+
+/* Responsividade para saldos */
+@media (max-width: 768px) {
+    header .app__saldos {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-right: 1rem;
+    }
+    
+    .saldo-item {
+        width: 100%;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .saldo-divider {
+        display: none;
+    }
+    
+    .saldo-valor {
+        font-size: 1rem;
+    }
+    
+    .saldo-label {
+        font-size: 0.7rem;
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-charts {
+        grid-template-columns: 1fr;
+    }
+    
+    .extrato-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .extrato-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Animações */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
