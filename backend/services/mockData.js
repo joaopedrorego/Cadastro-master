@@ -5,9 +5,9 @@ const bcrypt = require('bcryptjs');
 let mockUsers = [
     {
         _id: '1',
-        name: 'Demo User',
-        email: 'demo@financas.com',
-        password: '$2b$12$EOTUMmU9vkUyj8bq09R/MOvlnwVCYIlgX1Vi2B.G6DQZucm3vr4/G', // 123456
+        name: 'Admin',
+        email: 'admin@financas.com',
+        password: '$2b$12$EOTUMmU9vkUyj8bq09R/MOvlnwVCYIlgX1Vi2B.G6DQZucm3vr4/G', // admin
         phone: '(11) 99999-9999',
         cpf: '123.456.789-01',
         isActive: true,
@@ -215,7 +215,7 @@ class MockService {
 
     // Reset data (for testing)
     static resetData() {
-        mockUsers = mockUsers.slice(0, 1); // Keep only demo user
+        mockUsers = mockUsers.slice(0, 1); // Keep only admin user
         mockCategories = mockCategories.slice(0, 3); // Keep default categories
         mockTransactions = [];
         mockGoals = [];

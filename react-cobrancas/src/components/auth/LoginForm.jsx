@@ -157,14 +157,14 @@ const LoginForm = ({ onToggle, isLoading }) => {
         </div>
       </form>
 
-      {/* Demo credentials */}
+      {/* Admin credentials */}
       <div className="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
         <h3 className="text-sm font-medium text-gray-900 mb-2">
-          Credenciais de demonstração:
+          Credenciais de administrador:
         </h3>
         <div className="text-sm text-gray-600">
-          <p><strong>Email:</strong> demo@financas.com</p>
-          <p><strong>Senha:</strong> 123456</p>
+          <p><strong>Email:</strong> admin@financas.com</p>
+          <p><strong>Senha:</strong> admin</p>
         </div>
       </div>
     </div>

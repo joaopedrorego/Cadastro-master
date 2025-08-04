@@ -4,8 +4,8 @@ import {
   PencilIcon, 
   TrashIcon,
   TagIcon,
-  TrendingUpIcon,
-  TrendingDownIcon
+  ArrowTrendingUpIcon, // Substitui TrendingUpIcon
+  ArrowTrendingDownIcon // Substitui TrendingDownIcon
 } from '@heroicons/react/24/outline'
 import { 
   useCategories, 
@@ -170,12 +170,12 @@ const Categorias = () => {
                   style={{ backgroundColor: category.color + '20' }}
                 >
                   {category.type === 'receita' ? (
-                    <TrendingUpIcon 
+                    <ArrowTrendingUpIcon 
                       className="h-6 w-6" 
                       style={{ color: category.color }}
                     />
                   ) : (
-                    <TrendingDownIcon 
+                    <ArrowTrendingDownIcon 
                       className="h-6 w-6" 
                       style={{ color: category.color }}
                     />

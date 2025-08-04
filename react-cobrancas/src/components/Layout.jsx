@@ -5,8 +5,10 @@ import {
   ChartBarIcon,
   TagIcon,
   ArrowsRightLeftIcon,
-  TargetIcon,
+  FlagIcon, // Substitui TargetIcon
   LightBulbIcon,
+  DocumentChartBarIcon,
+  Cog6ToothIcon,
   UserCircleIcon,
   ArrowRightOnRectangleIcon
 } from '@heroicons/react/24/outline'
@@ -38,7 +40,7 @@ const Layout = ({ children, activeTab, onTabChange }) => {
     { 
       id: 'metas', 
       name: 'Metas', 
-      icon: TargetIcon,
+      icon: FlagIcon, // Substitui TargetIcon
       description: 'Objetivos financeiros'
     },
     { 
@@ -46,6 +48,18 @@ const Layout = ({ children, activeTab, onTabChange }) => {
       name: 'Insights', 
       icon: LightBulbIcon,
       description: 'Análises inteligentes'
+    },
+    { 
+      id: 'relatorios', 
+      name: 'Relatórios', 
+      icon: DocumentChartBarIcon,
+      description: 'Relatórios avançados'
+    },
+    { 
+      id: 'configuracoes', 
+      name: 'Configurações', 
+      icon: Cog6ToothIcon,
+      description: 'Preferências da conta'
     },
   ]
 

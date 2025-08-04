@@ -8,11 +8,13 @@ const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-    credentials: true
+    origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175', 'http://127.0.0.1:5173', 'http://127.0.0.1:5174', 'http://127.0.0.1:5175'],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Middleware de logging
 app.use((req, res, next) => {
@@ -23,20 +25,27 @@ app.use((req, res, next) => {
 // Conectar ao MongoDB
 const connectDB = async () => {
     try {
-        // Se não houver MONGODB_URI, usar banco local
-        const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/financas-pessoais';
+        // Se não houver MONGODB_URI, usar dados mock
+        if (!process.env.MONGODB_URI) {
+            console.log('⚠️  Modo desenvolvimento: usando dados mock (sem MongoDB)');
+            console.log('📝 Para usar MongoDB real, configure MONGODB_URI no .env');
+            return null;
+        }
         
-        await mongoose.connect(mongoURI, {
+        await mongoose.connect(process.env.MONGODB_URI, {
             useNewUrlParser: true,
             useUnifiedTopology: true,
         });
         
         console.log('✅ Conectado ao MongoDB');
+        return mongoose.connection;
+        
     } catch (error) {
         console.error('❌ Erro ao conectar ao MongoDB:', error.message);
         
         // Se falhar, continuar sem MongoDB (modo desenvolvimento)
         console.log('⚠️  Continuando sem MongoDB - dados serão temporários');
+        return null;
     }
 };
 
@@ -92,22 +101,33 @@ const startServer = async () => {
         console.log(`📱 Frontend esperado em: ${process.env.FRONTEND_URL || 'http://localhost:5173'}`);
         console.log(`🌐 API disponível em: http://localhost:${PORT}/api`);
         console.log(`❤️  Health check: http://localhost:${PORT}/api/health`);
+        console.log(`🔧 Modo: ${process.env.NODE_ENV || 'development'}`);
     });
 };
 
 // Tratamento de sinais para encerramento gracioso
 process.on('SIGTERM', () => {
     console.log('⏳ Recebido SIGTERM. Encerrando servidor...');
-    mongoose.connection.close();
     process.exit(0);
 });
 
 process.on('SIGINT', () => {
     console.log('⏳ Recebido SIGINT. Encerrando servidor...');
-    mongoose.connection.close();
     process.exit(0);
 });
 
-startServer().catch(console.error);
+// Tratamento de erros não capturados
+process.on('uncaughtException', (error) => {
+    console.error('❌ Erro não capturado:', error);
+    process.exit(1);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+    console.error('❌ Promise rejeitada não tratada:', reason);
+    process.exit(1);
+});
+
+// Iniciar servidor
+startServer();
 
 module.exports = app;

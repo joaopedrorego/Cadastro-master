@@ -7,109 +7,121 @@ import {
 } from '../services/api';
 import toast from 'react-hot-toast';
 
-// Query Keys
-export const QUERY_KEYS = {
-  CATEGORIES: 'categories',
-  CATEGORY: 'category',
-  TRANSACTIONS: 'transactions',
-  TRANSACTION: 'transaction',
-  TRANSACTION_SUMMARY: 'transaction-summary',
-  GOALS: 'goals',
-  GOAL_STATS: 'goal-stats',
-  INSIGHTS: 'insights',
-  CATEGORY_STATS: 'category-stats',
-};
-
-// Hooks para Categorias
+// Hooks para buscar dados
 export const useCategories = (filters = {}) => {
   return useQuery({
-    queryKey: [QUERY_KEYS.CATEGORIES, filters],
-    queryFn: () => categoryService.getAll(filters),
+    queryKey: ['categories', filters],
+    queryFn: () => categoryService.getCategories(filters),
     staleTime: 5 * 60 * 1000, // 5 minutos
   });
 };
 
 export const useCategory = (id) => {
   return useQuery({
-    queryKey: [QUERY_KEYS.CATEGORY, id],
-    queryFn: () => categoryService.getById(id),
+    queryKey: ['category', id],
+    queryFn: () => categoryService.getCategory(id),
     enabled: !!id,
   });
 };
 
 export const useCategoryStats = () => {
   return useQuery({
-    queryKey: [QUERY_KEYS.CATEGORY_STATS],
+    queryKey: ['categoryStats'],
     queryFn: () => categoryService.getStats(),
-    staleTime: 2 * 60 * 1000, // 2 minutos
+    staleTime: 10 * 60 * 1000, // 10 minutos
   });
 };
 
-// Hooks para Transações
 export const useTransactions = (filters = {}) => {
   return useQuery({
-    queryKey: [QUERY_KEYS.TRANSACTIONS, filters],
-    queryFn: () => transactionService.getAll(filters),
-    staleTime: 30 * 1000, // 30 segundos
+    queryKey: ['transactions', filters],
+    queryFn: () => transactionService.getTransactions(filters),
+    staleTime: 2 * 60 * 1000, // 2 minutos
   });
 };
 
 export const useTransaction = (id) => {
   return useQuery({
-    queryKey: [QUERY_KEYS.TRANSACTION, id],
-    queryFn: () => transactionService.getById(id),
+    queryKey: ['transaction', id],
+    queryFn: () => transactionService.getTransaction(id),
     enabled: !!id,
   });
 };
 
 export const useTransactionSummary = (filters = {}) => {
   return useQuery({
-    queryKey: [QUERY_KEYS.TRANSACTION_SUMMARY, filters],
+    queryKey: ['transactionSummary', filters],
     queryFn: () => transactionService.getSummary(filters),
-    staleTime: 1 * 60 * 1000, // 1 minuto
+    staleTime: 5 * 60 * 1000, // 5 minutos
+  });
+};
+
+// Hook para dados de gráficos
+export const useChartData = (period = '6months') => {
+  return useQuery({
+    queryKey: ['chartData', period],
+    queryFn: () => transactionService.getChartData(period),
+    staleTime: 10 * 60 * 1000, // 10 minutos
+  });
+};
+
+// Hook para dados de categorias para gráfico de pizza
+export const useCategoryChartData = (period = 'current') => {
+  return useQuery({
+    queryKey: ['categoryChartData', period],
+    queryFn: () => transactionService.getCategoryChartData(period),
+    staleTime: 10 * 60 * 1000, // 10 minutos
+  });
+};
+
+// Hook para dados de evolução temporal
+export const useTimelineData = (months = 6) => {
+  return useQuery({
+    queryKey: ['timelineData', months],
+    queryFn: () => transactionService.getTimelineData(months),
+    staleTime: 15 * 60 * 1000, // 15 minutos
   });
 };
 
 // Hooks para Metas
 export const useGoals = (filters = {}) => {
   return useQuery({
-    queryKey: [QUERY_KEYS.GOALS, filters],
-    queryFn: () => goalService.getAll(filters),
-    staleTime: 2 * 60 * 1000, // 2 minutos
+    queryKey: ['goals', filters],
+    queryFn: () => goalService.getGoals(filters),
+    staleTime: 5 * 60 * 1000, // 5 minutos
   });
 };
 
 export const useGoalStats = () => {
   return useQuery({
-    queryKey: [QUERY_KEYS.GOAL_STATS],
+    queryKey: ['goalStats'],
     queryFn: () => goalService.getStats(),
-    staleTime: 2 * 60 * 1000, // 2 minutos
+    staleTime: 10 * 60 * 1000, // 10 minutos
   });
 };
 
 // Hooks para Insights
 export const useInsights = (period = 'month') => {
   return useQuery({
-    queryKey: [QUERY_KEYS.INSIGHTS, period],
-    queryFn: () => insightService.getFinancialOverview(period),
-    staleTime: 5 * 60 * 1000, // 5 minutos
+    queryKey: ['insights', period],
+    queryFn: () => insightService.getInsights(period),
+    staleTime: 30 * 60 * 1000, // 30 minutos
   });
 };
 
-// Mutations para Categorias
+// Hooks para mutações
 export const useCreateCategory = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: categoryService.create,
+    mutationFn: categoryService.createCategory,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORIES] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORY_STATS] });
+      queryClient.invalidateQueries({ queryKey: ['categories'] });
+      queryClient.invalidateQueries({ queryKey: ['categoryStats'] });
       toast.success('Categoria criada com sucesso!');
     },
     onError: (error) => {
-      const message = error.response?.data?.error || 'Erro ao criar categoria';
-      toast.error(message);
+      toast.error(error.response?.data?.error || 'Erro ao criar categoria');
     },
   });
 };
@@ -118,16 +130,14 @@ export const useUpdateCategory = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }) => categoryService.update(id, data),
-    onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORIES] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORY, id] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORY_STATS] });
+    mutationFn: ({ id, data }) => categoryService.updateCategory(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['categories'] });
+      queryClient.invalidateQueries({ queryKey: ['categoryStats'] });
       toast.success('Categoria atualizada com sucesso!');
     },
     onError: (error) => {
-      const message = error.response?.data?.error || 'Erro ao atualizar categoria';
-      toast.error(message);
+      toast.error(error.response?.data?.error || 'Erro ao atualizar categoria');
     },
   });
 };
@@ -136,35 +146,33 @@ export const useDeleteCategory = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: categoryService.delete,
+    mutationFn: categoryService.deleteCategory,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORIES] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORY_STATS] });
-      toast.success('Categoria deletada com sucesso!');
+      queryClient.invalidateQueries({ queryKey: ['categories'] });
+      queryClient.invalidateQueries({ queryKey: ['categoryStats'] });
+      toast.success('Categoria excluída com sucesso!');
     },
     onError: (error) => {
-      const message = error.response?.data?.error || 'Erro ao deletar categoria';
-      toast.error(message);
+      toast.error(error.response?.data?.error || 'Erro ao excluir categoria');
     },
   });
 };
 
-// Mutations para Transações
 export const useCreateTransaction = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: transactionService.create,
+    mutationFn: transactionService.createTransaction,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTIONS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTION_SUMMARY] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.INSIGHTS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORY_STATS] });
+      queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['transactionSummary'] });
+      queryClient.invalidateQueries({ queryKey: ['chartData'] });
+      queryClient.invalidateQueries({ queryKey: ['categoryChartData'] });
+      queryClient.invalidateQueries({ queryKey: ['timelineData'] });
       toast.success('Transação criada com sucesso!');
     },
     onError: (error) => {
-      const message = error.response?.data?.error || 'Erro ao criar transação';
-      toast.error(message);
+      toast.error(error.response?.data?.error || 'Erro ao criar transação');
     },
   });
 };
@@ -173,18 +181,17 @@ export const useUpdateTransaction = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }) => transactionService.update(id, data),
-    onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTIONS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTION, id] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTION_SUMMARY] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.INSIGHTS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORY_STATS] });
+    mutationFn: ({ id, data }) => transactionService.updateTransaction(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['transactionSummary'] });
+      queryClient.invalidateQueries({ queryKey: ['chartData'] });
+      queryClient.invalidateQueries({ queryKey: ['categoryChartData'] });
+      queryClient.invalidateQueries({ queryKey: ['timelineData'] });
       toast.success('Transação atualizada com sucesso!');
     },
     onError: (error) => {
-      const message = error.response?.data?.error || 'Erro ao atualizar transação';
-      toast.error(message);
+      toast.error(error.response?.data?.error || 'Erro ao atualizar transação');
     },
   });
 };
@@ -193,35 +200,65 @@ export const useDeleteTransaction = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: transactionService.delete,
+    mutationFn: transactionService.deleteTransaction,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTIONS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTION_SUMMARY] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.INSIGHTS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.CATEGORY_STATS] });
-      toast.success('Transação deletada com sucesso!');
+      queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      queryClient.invalidateQueries({ queryKey: ['transactionSummary'] });
+      queryClient.invalidateQueries({ queryKey: ['chartData'] });
+      queryClient.invalidateQueries({ queryKey: ['categoryChartData'] });
+      queryClient.invalidateQueries({ queryKey: ['timelineData'] });
+      toast.success('Transação excluída com sucesso!');
     },
     onError: (error) => {
-      const message = error.response?.data?.error || 'Erro ao deletar transação';
-      toast.error(message);
+      toast.error(error.response?.data?.error || 'Erro ao excluir transação');
     },
   });
 };
 
-// Mutations para Metas
 export const useCreateGoal = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: goalService.create,
+    mutationFn: goalService.createGoal,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GOALS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GOAL_STATS] });
+      queryClient.invalidateQueries({ queryKey: ['goals'] });
+      queryClient.invalidateQueries({ queryKey: ['goalStats'] });
       toast.success('Meta criada com sucesso!');
     },
     onError: (error) => {
-      const message = error.response?.data?.error || 'Erro ao criar meta';
-      toast.error(message);
+      toast.error(error.response?.data?.error || 'Erro ao criar meta');
+    },
+  });
+};
+
+export const useUpdateGoal = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }) => goalService.updateGoal(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['goals'] });
+      queryClient.invalidateQueries({ queryKey: ['goalStats'] });
+      toast.success('Meta atualizada com sucesso!');
+    },
+    onError: (error) => {
+      toast.error(error.response?.data?.error || 'Erro ao atualizar meta');
+    },
+  });
+};
+
+export const useDeleteGoal = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: goalService.deleteGoal,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['goals'] });
+      queryClient.invalidateQueries({ queryKey: ['goalStats'] });
+      toast.success('Meta excluída com sucesso!');
+    },
+    onError: (error) => {
+      toast.error(error.response?.data?.error || 'Erro ao excluir meta');
     },
   });
 };

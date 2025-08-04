@@ -5,12 +5,26 @@ import {
   ArrowTrendingDownIcon,
   UsersIcon
 } from '@heroicons/react/24/outline'
-import { useTransactionSummary, useCategories, useGoalStats } from '../hooks/useQuery'
+import { 
+  useTransactionSummary, 
+  useCategories, 
+  useGoalStats,
+  useChartData,
+  useCategoryChartData,
+  useTimelineData
+} from '../hooks/useQuery'
+import FinancialChart from './charts/FinancialChart'
+import AdvancedCharts from './charts/AdvancedCharts'
 
 const Dashboard = () => {
   const { data: summary, isLoading: summaryLoading } = useTransactionSummary()
   const { data: categoriesData, isLoading: categoriesLoading } = useCategories()
   const { data: goalStats, isLoading: goalStatsLoading } = useGoalStats()
+  
+  // Dados para gráficos
+  const { data: chartData, isLoading: chartDataLoading } = useChartData('6months')
+  const { data: categoryChartData, isLoading: categoryChartLoading } = useCategoryChartData('current')
+  const { data: timelineData, isLoading: timelineLoading } = useTimelineData(6)
 
   const formatCurrency = (value) => {
     return new Intl.NumberFormat('pt-BR', {
@@ -58,7 +72,7 @@ const Dashboard = () => {
     },
   ]
 
-  if (summaryLoading || categoriesLoading || goalStatsLoading) {
+  if (summaryLoading || categoriesLoading || goalStatsLoading || chartDataLoading || categoryChartLoading || timelineLoading) {
     return (
       <div className="space-y-6">
         <div className="animate-pulse">
@@ -87,166 +101,199 @@ const Dashboard = () => {
           Dashboard Financeiro
         </h1>
         <p className="text-gray-600 mt-1">
-          Visão geral das suas finanças pessoais
+          Visão geral das suas finanças e insights importantes
         </p>
       </div>
 
-      {/* Stats Cards */}
+      {/* Cards de Estatísticas */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat, index) => {
           const Icon = stat.icon
           return (
-            <div key={index} className="card card-hover">
+            <div key={index} className="card">
               <div className="flex items-center">
-                <div className={`${stat.bgColor} p-3 rounded-lg`}>
+                <div className={`p-3 rounded-lg ${stat.bgColor}`}>
                   <Icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
-                <div className="ml-4 flex-1">
-                  <p className="text-sm font-medium text-gray-600">
-                    {stat.title}
-                  </p>
-                  <div className="flex items-baseline">
-                    <p className="text-2xl font-semibold text-gray-900">
-                      {stat.value}
-                    </p>
-                    <p className={`ml-2 text-sm font-medium ${
-                      stat.changeType === 'positive' ? 'text-green-600' : 'text-red-600'
-                    }`}>
-                      {stat.change}
-                    </p>
-                  </div>
+                <div className="ml-4">
+                  <p className="text-sm font-medium text-gray-600">{stat.title}</p>
+                  <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
                 </div>
+              </div>
+              <div className="mt-4">
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                  stat.changeType === 'positive' 
+                    ? 'bg-green-100 text-green-800' 
+                    : 'bg-red-100 text-red-800'
+                }`}>
+                  {stat.change}
+                </span>
+                <span className="text-sm text-gray-600 ml-2">vs mês anterior</span>
               </div>
             </div>
           )
         })}
       </div>
 
-      {/* Charts Section */}
+      {/* Gráficos Principais */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Transactions */}
-        <div className="card">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-medium text-gray-900">
-              Últimas Transações
-            </h3>
-            <button className="text-primary-600 hover:text-primary-700 text-sm font-medium">
-              Ver todas
-            </button>
-          </div>
-          
-          <div className="space-y-3">
-            {/* Mock data - replace with actual transactions */}
-            {[
-              { name: 'Salário', amount: 5000, type: 'receita', date: 'Hoje' },
-              { name: 'Supermercado', amount: -250, type: 'despesa', date: 'Ontem' },
-              { name: 'Freelance', amount: 800, type: 'receita', date: '2 dias atrás' },
-            ].map((transaction, index) => (
-              <div key={index} className="flex items-center justify-between py-2">
-                <div className="flex items-center">
-                  <div className={`w-2 h-2 rounded-full mr-3 ${
-                    transaction.type === 'receita' ? 'bg-green-500' : 'bg-red-500'
-                  }`}></div>
-                  <div>
-                    <p className="text-sm font-medium text-gray-900">
-                      {transaction.name}
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      {transaction.date}
-                    </p>
-                  </div>
-                </div>
-                <p className={`text-sm font-medium ${
-                  transaction.amount > 0 ? 'text-green-600' : 'text-red-600'
-                }`}>
-                  {formatCurrency(Math.abs(transaction.amount))}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Category Distribution */}
-        <div className="card">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-medium text-gray-900">
-              Distribuição por Categoria
-            </h3>
-            <button className="text-primary-600 hover:text-primary-700 text-sm font-medium">
-              Ver detalhes
-            </button>
-          </div>
-          
-          <div className="space-y-3">
-            {/* Mock data - replace with actual category data */}
-            {[
-              { name: 'Alimentação', percentage: 35, amount: 1250, color: 'bg-blue-500' },
-              { name: 'Transporte', percentage: 25, amount: 800, color: 'bg-green-500' },
-              { name: 'Lazer', percentage: 20, amount: 600, color: 'bg-yellow-500' },
-              { name: 'Outros', percentage: 20, amount: 550, color: 'bg-gray-500' },
-            ].map((category, index) => (
-              <div key={index} className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <div className={`w-3 h-3 rounded-full mr-2 ${category.color}`}></div>
-                    <span className="text-sm font-medium text-gray-900">
-                      {category.name}
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-medium text-gray-900">
-                      {formatCurrency(category.amount)}
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      {category.percentage}%
-                    </p>
-                  </div>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
-                    className={`h-2 rounded-full ${category.color}`}
-                    style={{ width: `${category.percentage}%` }}
-                  ></div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <FinancialChart
+          data={chartData || [
+            { name: 'Jan', receitas: 4500, despesas: 3200, saldo: 1300 },
+            { name: 'Fev', receitas: 5200, despesas: 3800, saldo: 1400 },
+            { name: 'Mar', receitas: 4800, despesas: 3500, saldo: 1300 },
+            { name: 'Abr', receitas: 5500, despesas: 4200, saldo: 1300 },
+            { name: 'Mai', receitas: 5100, despesas: 3900, saldo: 1200 },
+            { name: 'Jun', receitas: 5800, despesas: 4400, saldo: 1400 },
+          ]}
+          type="line"
+          title="Evolução Financeira (Últimos 6 meses)"
+          height={300}
+        />
+        <FinancialChart
+          data={categoryChartData || [
+            { name: 'Moradia', value: 2500 },
+            { name: 'Alimentação', value: 1800 },
+            { name: 'Transporte', value: 1200 },
+            { name: 'Lazer', value: 800 },
+            { name: 'Saúde', value: 600 },
+          ]}
+          type="pie"
+          title="Distribuição por Categoria"
+          height={300}
+        />
       </div>
 
-      {/* Quick Actions */}
-      <div className="card">
-        <h3 className="text-lg font-medium text-gray-900 mb-4">
-          Ações Rápidas
-        </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <button className="flex flex-col items-center p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors duration-200">
-            <ArrowTrendingUpIcon className="h-8 w-8 text-gray-400 mb-2" />
-            <span className="text-sm font-medium text-gray-600">
-              Nova Receita
-            </span>
-          </button>
-          
-          <button className="flex flex-col items-center p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors duration-200">
-            <ArrowTrendingDownIcon className="h-8 w-8 text-gray-400 mb-2" />
-            <span className="text-sm font-medium text-gray-600">
-              Nova Despesa
-            </span>
-          </button>
-          
-          <button className="flex flex-col items-center p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors duration-200">
-            <ChartBarIcon className="h-8 w-8 text-gray-400 mb-2" />
-            <span className="text-sm font-medium text-gray-600">
-              Nova Categoria
-            </span>
-          </button>
-          
-          <button className="flex flex-col items-center p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-primary-300 hover:bg-primary-50 transition-colors duration-200">
-            <CurrencyDollarIcon className="h-8 w-8 text-gray-400 mb-2" />
-            <span className="text-sm font-medium text-gray-600">
-              Nova Meta
-            </span>
-          </button>
+      {/* Gráficos Avançados */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <AdvancedCharts
+          data={timelineData || [
+            { name: 'Jan', receitas: 4500, despesas: 3200, saldo: 1300 },
+            { name: 'Fev', receitas: 5200, despesas: 3800, saldo: 1400 },
+            { name: 'Mar', receitas: 4800, despesas: 3500, saldo: 1300 },
+            { name: 'Abr', receitas: 5500, despesas: 4200, saldo: 1300 },
+            { name: 'Mai', receitas: 5100, despesas: 3900, saldo: 1200 },
+            { name: 'Jun', receitas: 5800, despesas: 4400, saldo: 1400 },
+          ]}
+          type="composed"
+          title="Receitas vs Despesas (Composto)"
+          height={300}
+        />
+        <AdvancedCharts
+          data={categoryChartData || [
+            { name: 'Moradia', value: 2500 },
+            { name: 'Alimentação', value: 1800 },
+            { name: 'Transporte', value: 1200 },
+            { name: 'Lazer', value: 800 },
+            { name: 'Saúde', value: 600 },
+          ]}
+          type="donut"
+          title="Distribuição por Categoria (Donut)"
+          height={300}
+        />
+      </div>
+
+      {/* Gráficos Especializados */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <AdvancedCharts
+          data={chartData || [
+            { receitas: 4500, despesas: 3200 },
+            { receitas: 5200, despesas: 3800 },
+            { receitas: 4800, despesas: 3500 },
+            { receitas: 5500, despesas: 4200 },
+            { receitas: 5100, despesas: 3900 },
+            { receitas: 5800, despesas: 4400 },
+          ]}
+          type="scatter"
+          title="Correlação Receitas vs Despesas"
+          height={300}
+        />
+        <AdvancedCharts
+          data={[
+            { categoria: 'Moradia', receitas: 0, despesas: 2500 },
+            { categoria: 'Alimentação', receitas: 0, despesas: 1800 },
+            { categoria: 'Transporte', receitas: 0, despesas: 1200 },
+            { categoria: 'Lazer', receitas: 0, despesas: 800 },
+            { categoria: 'Saúde', receitas: 0, despesas: 600 },
+            { categoria: 'Salário', receitas: 5800, despesas: 0 },
+            { categoria: 'Freelance', receitas: 1200, despesas: 0 },
+          ]}
+          type="radar"
+          title="Análise por Categoria (Radar)"
+          height={300}
+        />
+      </div>
+
+      {/* Insights e Metas */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="card">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            Insights Financeiros
+          </h3>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+              <div>
+                <p className="text-sm font-medium text-green-800">Saldo Positivo</p>
+                <p className="text-xs text-green-600">Você está gastando menos do que ganha</p>
+              </div>
+              <div className="text-green-600">
+                <ArrowTrendingUpIcon className="h-5 w-5" />
+              </div>
+            </div>
+            <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+              <div>
+                <p className="text-sm font-medium text-yellow-800">Categoria Crítica</p>
+                <p className="text-xs text-yellow-600">Moradia representa 35% dos gastos</p>
+              </div>
+              <div className="text-yellow-600">
+                <ChartBarIcon className="h-5 w-5" />
+              </div>
+            </div>
+            <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+              <div>
+                <p className="text-sm font-medium text-blue-800">Meta de Economia</p>
+                <p className="text-xs text-blue-600">Você economizou 15% este mês</p>
+              </div>
+              <div className="text-blue-600">
+                <CurrencyDollarIcon className="h-5 w-5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="card">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            Metas Financeiras
+          </h3>
+          <div className="space-y-4">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-gray-700">Fundo de Emergência</span>
+                <span className="text-sm text-gray-500">75%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-green-600 h-2 rounded-full" style={{ width: '75%' }}></div>
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-gray-700">Viagem de Férias</span>
+                <span className="text-sm text-gray-500">45%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-blue-600 h-2 rounded-full" style={{ width: '45%' }}></div>
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-gray-700">Investimentos</span>
+                <span className="text-sm text-gray-500">90%</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="bg-purple-600 h-2 rounded-full" style={{ width: '90%' }}></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

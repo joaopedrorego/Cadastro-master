@@ -2,9 +2,21 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
     try {
-        console.log('⚠️  Modo desenvolvimento: usando dados mock (sem MongoDB)');
-        console.log('📝 Para usar MongoDB real, configure MONGODB_URI no .env');
-        return null;
+        // Se não houver MONGODB_URI, usar dados mock
+        if (!process.env.MONGODB_URI) {
+            console.log('⚠️  Modo desenvolvimento: usando dados mock (sem MongoDB)');
+            console.log('📝 Para usar MongoDB real, configure MONGODB_URI no .env');
+            return null;
+        }
+        
+        await mongoose.connect(process.env.MONGODB_URI, {
+            useNewUrlParser: true,
+            useUnifiedTopology: true,
+        });
+        
+        console.log('✅ Conectado ao MongoDB');
+        return mongoose.connection;
+        
     } catch (error) {
         console.error('❌ Erro ao conectar MongoDB:', error.message);
         

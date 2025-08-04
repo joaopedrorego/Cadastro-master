@@ -11,6 +11,8 @@ import Categorias from './components/Categorias'
 import Transacoes from './components/Transacoes'
 import Metas from './components/Metas'
 import Insights from './components/Insights'
+import Relatorios from './components/Relatorios'
+import Configuracoes from './components/Configuracoes'
 import LoginForm from './components/auth/LoginForm'
 import RegisterForm from './components/auth/RegisterForm'
 
@@ -48,6 +50,10 @@ function App() {
         return <Metas />
       case 'insights':
         return <Insights />
+      case 'relatorios':
+        return <Relatorios />
+      case 'configuracoes':
+        return <Configuracoes />
       default:
         return <Dashboard />
     }
