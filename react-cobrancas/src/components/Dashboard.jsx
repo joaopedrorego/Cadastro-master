@@ -3,7 +3,8 @@ import {
   CurrencyDollarIcon, 
   ArrowTrendingUpIcon, 
   ArrowTrendingDownIcon,
-  UsersIcon
+  UsersIcon,
+  Cog6ToothIcon
 } from '@heroicons/react/24/outline'
 import { 
   useTransactionSummary, 
@@ -15,6 +16,8 @@ import {
 } from '../hooks/useQuery'
 import FinancialChart from './charts/FinancialChart'
 import AdvancedCharts from './charts/AdvancedCharts'
+import QuickSettings from './QuickSettings'
+import QuickEditCard from './QuickEditCard'
 
 const Dashboard = () => {
   const { data: summary, isLoading: summaryLoading } = useTransactionSummary()
@@ -96,17 +99,23 @@ const Dashboard = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          Dashboard Financeiro
-        </h1>
-        <p className="text-gray-600 mt-1">
-          Visão geral das suas finanças e insights importantes
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Dashboard Financeiro
+          </h1>
+          <p className="text-gray-600 mt-1">
+            Visão geral das suas finanças e insights importantes
+          </p>
+        </div>
+        <button className="btn-primary flex items-center justify-center sm:w-auto w-full">
+          <Cog6ToothIcon className="h-4 w-4 mr-2" />
+          Configurações Rápidas
+        </button>
       </div>
 
       {/* Cards de Estatísticas */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {stats.map((stat, index) => {
           const Icon = stat.icon
           return (
@@ -136,7 +145,7 @@ const Dashboard = () => {
       </div>
 
       {/* Gráficos Principais */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6">
         <FinancialChart
           data={chartData || [
             { name: 'Jan', receitas: 4500, despesas: 3200, saldo: 1300 },
@@ -165,7 +174,7 @@ const Dashboard = () => {
       </div>
 
       {/* Gráficos Avançados */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6">
         <AdvancedCharts
           data={timelineData || [
             { name: 'Jan', receitas: 4500, despesas: 3200, saldo: 1300 },
@@ -194,7 +203,7 @@ const Dashboard = () => {
       </div>
 
       {/* Gráficos Especializados */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6">
         <AdvancedCharts
           data={chartData || [
             { receitas: 4500, despesas: 3200 },
@@ -224,8 +233,47 @@ const Dashboard = () => {
         />
       </div>
 
+      {/* Configurações Rápidas */}
+      <QuickSettings />
+
+      {/* Edição Rápida de Valores */}
+      <div className="space-y-6">
+        <div>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">
+            Edição Rápida de Valores
+          </h2>
+          <p className="text-sm text-gray-600">
+            Clique nos valores para editar rapidamente suas informações financeiras
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+          <QuickEditCard
+            title="Renda Mensal"
+            value={5000}
+            onSave={(value) => console.log('Nova renda:', value)}
+            type="income"
+            subtitle="Salário + outras receitas"
+          />
+          <QuickEditCard
+            title="Despesas Mensais"
+            value={3000}
+            onSave={(value) => console.log('Novas despesas:', value)}
+            type="expense"
+            subtitle="Total de gastos mensais"
+          />
+          <QuickEditCard
+            title="Meta de Poupança"
+            value={1000}
+            onSave={(value) => console.log('Nova meta:', value)}
+            type="savings"
+            subtitle="Valor a economizar por mês"
+          />
+        </div>
+      </div>
+
       {/* Insights e Metas */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6">
         <div className="card">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">
             Insights Financeiros

@@ -91,7 +91,7 @@ const TransactionList = ({ transactions = [], onEdit, onDelete }) => {
   return (
     <div className="space-y-4">
       {/* Filtros */}
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col lg:flex-row gap-4">
         <div className="flex-1">
           <div className="relative">
             <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -105,7 +105,7 @@ const TransactionList = ({ transactions = [], onEdit, onDelete }) => {
           </div>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
@@ -138,31 +138,37 @@ const TransactionList = ({ transactions = [], onEdit, onDelete }) => {
             <thead className="bg-gray-50">
               <tr>
                 <th 
-                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                  className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                   onClick={() => handleSort('date')}
                 >
-                  Data {getSortIcon('date')}
+                  <span className="hidden sm:inline">Data</span>
+                  <span className="sm:hidden">Data</span> {getSortIcon('date')}
                 </th>
                 <th 
-                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                  className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                   onClick={() => handleSort('description')}
                 >
-                  Descrição {getSortIcon('description')}
+                  <span className="hidden sm:inline">Descrição</span>
+                  <span className="sm:hidden">Desc.</span> {getSortIcon('description')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Categoria
+                <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <span className="hidden sm:inline">Categoria</span>
+                  <span className="sm:hidden">Cat.</span>
                 </th>
                 <th 
-                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                  className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                   onClick={() => handleSort('amount')}
                 >
-                  Valor {getSortIcon('amount')}
+                  <span className="hidden sm:inline">Valor</span>
+                  <span className="sm:hidden">Valor</span> {getSortIcon('amount')}
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Tipo
+                <th className="px-3 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <span className="hidden sm:inline">Tipo</span>
+                  <span className="sm:hidden">Tipo</span>
                 </th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Ações
+                <th className="px-3 sm:px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <span className="hidden sm:inline">Ações</span>
+                  <span className="sm:hidden">Ações</span>
                 </th>
               </tr>
             </thead>
@@ -187,23 +193,25 @@ const TransactionList = ({ transactions = [], onEdit, onDelete }) => {
               ) : (
                 paginatedTransactions.map((transaction) => (
                   <tr key={transaction.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       {formatDate(transaction.date)}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                      {transaction.description}
+                    <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      <div className="truncate max-w-[120px] sm:max-w-none">
+                        {transaction.description}
+                      </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
                         {transaction.category}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                    <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <span className={transaction.amount > 0 ? 'text-green-600' : 'text-red-600'}>
                         {formatCurrency(Math.abs(transaction.amount))}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                         transaction.type === 'receita' 
                           ? 'bg-green-100 text-green-800' 
@@ -212,19 +220,21 @@ const TransactionList = ({ transactions = [], onEdit, onDelete }) => {
                         {transaction.type === 'receita' ? 'Receita' : 'Despesa'}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <div className="flex justify-end space-x-2">
+                    <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                      <div className="flex justify-end space-x-1 sm:space-x-2">
                         <button
                           onClick={() => onEdit(transaction)}
-                          className="text-primary-600 hover:text-primary-900"
+                          className="text-primary-600 hover:text-primary-900 text-xs sm:text-sm"
                         >
-                          Editar
+                          <span className="hidden sm:inline">Editar</span>
+                          <span className="sm:hidden">✏️</span>
                         </button>
                         <button
                           onClick={() => onDelete(transaction.id)}
-                          className="text-red-600 hover:text-red-900"
+                          className="text-red-600 hover:text-red-900 text-xs sm:text-sm"
                         >
-                          Excluir
+                          <span className="hidden sm:inline">Excluir</span>
+                          <span className="sm:hidden">🗑️</span>
                         </button>
                       </div>
                     </td>
